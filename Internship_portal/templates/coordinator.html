@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coordinator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+  <style>
+    body {
+      padding: 20px;
+      background-color: #f8f9fa;
+    }
+    table {
+      width: 100%;
+      background: white;
+    }
+    th {
+      background-color: #343a40;
+      color: white;
+    }
+    .status-pending {
+      color: orange;
+    }
+    .status-approved {
+      color: green;
+    }
+    .status-rejected {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Coordinator Dashboard</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Register No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Internship domain</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Duration</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Offer Letter</th>
+                <th>Actions</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row["Register No"] }}</td>
+                <td>{{ row["Name"] }}</td>
+                <td>{{ row["Email"] }}</td>
+                <td>{{ row["Phone"] }}</td>
+                <td>{{ row["Department"] }}</td>
+                <td>{{ row["Year"] }}</td>
+                <td>{{ row["Internship Title"] }}</td>
+                <td>{{ row["Company"] }}</td>
+                <td>{{ row["Location"] }}</td>
+                <td>{{ row["Duration"] }}</td>
+                <td>{{ row["Start Date"] }}</td>
+                <td>{{ row["End Date"] }}</td>
+                <td>
+                    {% if row["Offer Letter"] %}
+                        <a href="{{ url_for('download_file', filename=row['Offer Letter']) }}" target="_blank">Download</a>
+                    {% else %}
+                        No File
+                    {% endif %}
+                </td>
+                <td>
+  <form method="post" action="{{ url_for('approve_submission', index=loop.index0) }}" style="display:inline;">
+    <button type="submit" style="background-color: green; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">
+      Approve
+    </button>
+  </form>
+
+  <form method="post" action="{{ url_for('reject_submission', index=loop.index0) }}" style="display:inline;">
+    <button type="submit" style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">
+      Reject
+    </button>
+  </form>
+</td>
+<td>
+        {% if row["Status"] == "Approved" %}
+          <span style="color: green; font-weight: bold;">Approved</span>
+        {% elif row["Status"] == "Rejected" %}
+          <span style="color: red; font-weight: bold;">Rejected</span>
+        {% else %}
+          <span style="color: gray;">Pending</span>
+        {% endif %}
+      </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
